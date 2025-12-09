@@ -1,0 +1,13 @@
+kind: Service
+name: nginx-web
+instances: 3
+image: docker.io/nginx:latest
+ports:
+  - host: 8080
+    container: 80
+env:
+  NODE_ENV: production
+storage:
+  - type: bind
+    source: /tmp/html
+    target: /usr/share/nginx/html
